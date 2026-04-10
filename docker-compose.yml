@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:18.3
+    container_name: aurayard_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: aurayard_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      PGDATA: /var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
