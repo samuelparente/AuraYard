@@ -1,13 +1,13 @@
 # AuraYard - Smart Container Logistics API
 
-AuraYard is a backend API for managing container yard operations. It handles container allocation, movement, checkout, and tracking using a 3D coordinate system (X, Y, Z), while enforcing physical and logistics constraints.
+AuraYard is a backend API for managing container yard operations. It supports container allocation, movement, checkout, and tracking using a 3D coordinate system (X, Y, Z), while enforcing physical and logistics constraints common in real-world container yards.
 
 ## Features
 
-- 3D coordinate-based yard management
-- Gravity validation for stacking
+- 3D coordinate-based container placement
+- Gravity validation for stacked containers
 - LIFO validation based on exit dates
-- Blocking prevention for moves and checkout
+- Blocking prevention for move and checkout operations
 - Full audit trail for allocations, moves, and departures
 - Reshuffle cost calculation
 - Stateless authentication with JWT
@@ -15,7 +15,7 @@ AuraYard is a backend API for managing container yard operations. It handles con
 
 ## Tech Stack
 
-- Java
+- Java 24
 - Spring Boot 4.x
 - PostgreSQL
 - Spring Security + JWT
@@ -66,11 +66,10 @@ Local Swagger UI:
 
 `http://localhost:8080/swagger-ui/index.html`
 
-## Production URL
+## Live Demo / Deployment
 
-Public API base URL:
-
-`https://aurayard-api.samuelparente.pt`
+- API Base URL: `https://aurayard-api.samuelparente.pt`
+- Swagger UI: `https://aurayard-api.samuelparente.pt/swagger-ui/index.html`
 
 ## Main Endpoints
 
@@ -78,11 +77,11 @@ Public API base URL:
 |--------|----------|-------------|------|
 | POST | `/api/v1/auth/login` | Authenticate and retrieve JWT | Public |
 | POST | `/api/v1/yard/allocate` | Allocate a new container | JWT |
-| PUT | `/api/v1/yard/move/{id}` | Move a container | JWT |
+| PUT | `/api/v1/yard/move/{id}` | Move an existing container | JWT |
 | GET | `/api/v1/yard/{id}/history` | Get movement history | JWT |
 | GET | `/api/v1/yard/cost/{id}` | Get reshuffle cost | JWT |
-| GET | `/api/v1/yard/containers` | List active containers | JWT |
-| POST | `/api/v1/yard/checkout/{id}` | Checkout a container | JWT |
+| GET | `/api/v1/yard/containers` | List all active containers | JWT |
+| POST | `/api/v1/yard/checkout/{id}` | Mark a container as departed | JWT |
 
 ## Notes
 
